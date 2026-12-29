@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:a3soft_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  jwt:
+    # Test-only synthetic 256-bit Base64 key (never used outside unit/integration tests)
+    secret: dGVzdC1vbmx5LWp3dC1zZWNyZXQta2V5LWZvci1hM3NvZnQtYmFja2VuZC11bml0LXRlc3RzLTEyMzQ1Njc4OTA=
+    expiration-ms: 3600000
+  otp:
+    expiration-minutes: 10
+    max-attempts: 3
+    reset-token-expiration-minutes: 10
+  mail:
+    from: test@a3softsolutions.local
+  cors:
+    allowed-origins: http://localhost:4200

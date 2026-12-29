@@ -1,0 +1,41 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: a3soft-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-a3soft_db}
+      MYSQL_USER: ${DB_USERNAME:?DB_USERNAME environment variable is required}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD environment variable is required}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD environment variable is required}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - a3soft-net
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: a3soft-mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - a3soft-net
+
+volumes:
+  mysql_data:
+    name: a3soft-mysql-data
+
+networks:
+  a3soft-net:
+    name: a3soft-net
+    driver: bridge
