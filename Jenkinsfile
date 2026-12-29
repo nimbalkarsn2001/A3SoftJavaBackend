@@ -23,6 +23,13 @@ pipeline {
                 bat 'mvnw.cmd -B package -DskipTests'
             }
         }
+
+        stage('Docker Connectivity') {
+            steps {
+                bat 'docker version'
+                bat 'docker ps'
+            }
+        }
     }
 
     post {
