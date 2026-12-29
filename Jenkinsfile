@@ -30,6 +30,12 @@ pipeline {
                 bat 'docker ps'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t a3soft-backend:%BUILD_NUMBER% -t a3soft-backend:latest .'
+            }
+        }
     }
 
     post {
